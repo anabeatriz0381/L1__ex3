@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistema de Reajuste - CSM</title>
+</head>
+<body>
+
+    <h1>Aumento de Salário - Organizações CSM</h1>
+
+    <form action="/reajuste" method="POST">
+        <label for="salario">Salário Atual (R$):</label>
+        <input type="number" step="0.01" name="salario" id="salario" 
+               placeholder="<%= valores.salario %>" required>
+        
+        <button type="submit">Calcular Reajuste</button>
+    </form>
+
+    <hr>
+<% if(erros && erros.length > 0){ %>
+    <ul>
+        <% erros.forEach(erro => { %>
+            <li><%= erro.msg %></li>
+        <% }) %>
+    </ul>
+<% } %>
+        <div class="resultado-box">
+            <h3>Detalhamento do Reajuste:</h3>
+            <ul>
+                <li><strong>Salário antes do reajuste:</strong> R$ <%= resultado.salarioAntes %></li>
+                <li><strong>Percentual de aumento:</strong> <%= resultado.percentual %>%</li>
+                <li><strong>Valor do aumento:</strong> R$ <%= resultado.valorAumento %></li>
+                <li><strong>Novo salário:</strong> R$ <%= resultado.novoSalario %></li>
+            </ul>
+        </div>
+    <% } %>
+
+</body>
+</html>
